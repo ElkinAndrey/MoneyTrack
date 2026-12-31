@@ -1,0 +1,50 @@
+# MoneyTrack
+
+Веб-приложение для учёта финансов. React + TypeScript + Vite + Ant Design (antd), методология Feature-Sliced Design (FSD).
+
+## Команды
+
+- `npm run dev` — dev-сервер (http://localhost:5173)
+- `npm run build` — проверка типов + production-сборка
+- `npm run typecheck` — только проверка типов
+- `npm run lint` — ESLint
+- `npm run format` — Prettier для всего проекта
+- `npm run format:check` — проверка форматирования без записи
+
+После изменений запускать `npm run typecheck && npm run lint`. Перед коммитом — `npm run format`.
+
+## Структура (FSD)
+
+Слои в `src/`, импортировать можно только сверху вниз (на тот же слой или ниже):
+
+```
+app/      — корень приложения, провайдеры, глобальные стили
+pages/    — страницы
+widgets/  — крупные самостоятельные блоки
+features/ — пользовательские действия (auth, add-transaction, ...)
+entities/ — бизнес-сущности (transaction, account, category, ...)
+shared/   — переиспользуемое без бизнес-логики (ui, api, lib, config)
+```
+
+Внутри слоя — сегменты `ui`, `model`, `api`, `lib`, `config`; на нижнем уровне группировка по сущности/фиче:
+`src/<layer>/<slice>/ui/<Component>/` + `index.ts`.
+
+Правила:
+
+- Наружу слой отдаёт только `index.ts` (public API). Импортировать внутренности чужого слайса (`@features/auth/ui/...`) нельзя — только через его `index.ts`.
+- Свой слайс импортировать через относительный путь (`./ui/HomePage`), чужой — через алиас.
+- Слой или сегмент, которого ещё нет, создаётся по необходимости; пустые папки не оставлять.
+
+## Алиасы
+
+`@` → `src`, а также по алиасу на слой: `@app`, `@pages`, `@widgets`, `@features`, `@entities`, `@shared`.
+Пример: `import { HomePage } from '@pages/home'`. Алиасы заданы в двух местах — `tsconfig.app.json` и `vite.config.ts`; менять синхронно.
+
+## Соглашения
+
+- Компоненты — именованные экспорты функций (`export function HomePage`), без `React.memo`/`useMemo`/`useCallback` без замеров.
+- Файлы компонентов — `PascalCase.tsx`, остальные — `camelCase`. Один компонент — одна папка.
+- Ant Design — основной источник UI; свои стили и компоненты — только когда в antd нет подходящего. Локализация и тема — в `src/app/App.tsx`.
+- Типы импортировать через `import type`. Без `any`.
+- Prettier: одинарные кавычки, точки с запятой, ширина 100.
+- Тексты интерфейса — на русском.
