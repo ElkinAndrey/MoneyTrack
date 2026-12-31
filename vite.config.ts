@@ -14,6 +14,7 @@ const alias = {
 };
 
 export default defineConfig({
+  base: '/MoneyTrackBuild/',
   plugins: [react()],
   resolve: { alias },
   server: { port: 5173, open: true },

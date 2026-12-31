@@ -6,6 +6,7 @@
 
 - `npm run dev` — dev-сервер (http://localhost:5173)
 - `npm run build` — проверка типов + production-сборка
+- `npm run deploy` — сборка и публикация сайта в репозиторий `ElkinAndrey/MoneyTrackBuild` (скрипт `scripts/deploy.mjs`, требует чистого рабочего дерева); сайт — https://elkinandrey.github.io/MoneyTrackBuild/
 - `npm run typecheck` — только проверка типов
 - `npm run lint` — ESLint
 - `npm run format` — Prettier для всего проекта
