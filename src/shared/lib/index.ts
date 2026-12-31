@@ -8,4 +8,4 @@ export {
   shiftMonth,
 } from './month';
 export type { MonthKey } from './month';
-export { operationsLabel } from './plural';
+export { operationsLabel, plural } from './plural';

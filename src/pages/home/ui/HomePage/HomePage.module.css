@@ -28,6 +28,12 @@
   border-radius: 10px;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .period {
   display: flex;
   align-items: center;
@@ -87,6 +93,10 @@
       'summary'
       'history'
       'breakdown';
+  }
+
+  .actionLabel {
+    display: none;
   }
 
   .brand span {

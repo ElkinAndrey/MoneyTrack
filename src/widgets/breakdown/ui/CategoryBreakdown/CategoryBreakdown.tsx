@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { CategoryIcon, getCategory } from '@entities/category';
+import { CategoryIcon, useCategoryMap } from '@entities/category';
 import type { CategoryType } from '@entities/category';
 import { totalsByCategory } from '@entities/transaction';
 import type { Transaction } from '@entities/transaction';
@@ -15,6 +15,7 @@ interface CategoryBreakdownProps {
 
 export function CategoryBreakdown({ transactions }: CategoryBreakdownProps) {
   const [type, setType] = useState<CategoryType>('expense');
+  const categories = useCategoryMap();
   const totals = totalsByCategory(transactions, type);
   const sum = totals.reduce((acc, item) => acc + item.total, 0);
   const emptyText =
@@ -37,7 +38,7 @@ export function CategoryBreakdown({ transactions }: CategoryBreakdownProps) {
       ) : (
         <ul className={styles.list}>
           {totals.map((item) => {
-            const category = getCategory(item.categoryId);
+            const category = categories.get(item.categoryId);
             const share = sum > 0 ? item.total / sum : 0;
             return (
               <li key={item.categoryId} className={styles.row}>

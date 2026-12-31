@@ -1,28 +1,10 @@
-import { openDB } from 'idb';
-import type { DBSchema, IDBPDatabase } from 'idb';
+import { openDatabase } from '@shared/api';
 
 import type { Transaction } from './types';
 
-interface MoneyTrackDB extends DBSchema {
-  transactions: {
-    key: string;
-    value: Transaction;
-  };
-}
-
-let dbPromise: Promise<IDBPDatabase<MoneyTrackDB>> | null = null;
-
-function openDatabase(): Promise<IDBPDatabase<MoneyTrackDB>> {
-  dbPromise ??= openDB<MoneyTrackDB>('money-track', 1, {
-    upgrade(db) {
-      db.createObjectStore('transactions', { keyPath: 'id' });
-    },
-  });
-  return dbPromise;
-}
-
-export function readTransactions(): Promise<Transaction[]> {
-  return openDatabase().then((db) => db.getAll('transactions'));
+export async function readTransactions(): Promise<Transaction[]> {
+  const db = await openDatabase();
+  return (await db.getAll('transactions')) as Transaction[];
 }
 
 export async function writeTransaction(transaction: Transaction): Promise<void> {
@@ -33,4 +15,18 @@ export async function writeTransaction(transaction: Transaction): Promise<void> 
 export async function deleteTransaction(id: string): Promise<void> {
   const db = await openDatabase();
   await db.delete('transactions', id);
+}
+
+export async function replaceCategory(fromId: string, toId: string): Promise<void> {
+  const db = await openDatabase();
+  const tx = db.transaction('transactions', 'readwrite');
+  const store = tx.store;
+  for (const key of await store.getAllKeys()) {
+    const item = (await store.get(key)) as Transaction | undefined;
+    if (item?.categoryId === fromId) {
+      const updated: Transaction = { ...item, categoryId: toId };
+      await store.put(updated);
+    }
+  }
+  await tx.done;
 }

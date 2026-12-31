@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { deleteTransaction, readTransactions, writeTransaction } from './db';
+import { deleteTransaction, readTransactions, replaceCategory, writeTransaction } from './db';
 import type { Transaction, TransactionInput } from './types';
 
 interface TransactionsState {
@@ -52,6 +52,24 @@ export async function addTransaction(input: TransactionInput): Promise<void> {
   }
   if (state.items) {
     setState({ ...state, items: [...state.items, transaction] });
+  }
+}
+
+export async function reassignCategory(fromId: string, toId: string): Promise<void> {
+  const previous = state;
+  if (previous.items) {
+    setState({
+      ...previous,
+      items: previous.items.map((item) =>
+        item.categoryId === fromId ? { ...item, categoryId: toId } : item,
+      ),
+    });
+  }
+  try {
+    await replaceCategory(fromId, toId);
+  } catch {
+    setState(previous);
+    throw new Error('Не удалось перенести операции');
   }
 }
 

@@ -1,0 +1,1 @@
+export { CategoryGlyph } from './CategoryGlyph';

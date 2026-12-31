@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 
 import type { Category } from '@entities/category';
+import { CategoryGlyph } from '@entities/category';
 
 import styles from './CategoryChip.module.css';
 
@@ -11,8 +12,6 @@ interface CategoryChipProps {
 }
 
 export function CategoryChip({ category, selected, onSelect }: CategoryChipProps) {
-  const Icon = category.icon;
-
   return (
     <button
       type="button"
@@ -26,7 +25,7 @@ export function CategoryChip({ category, selected, onSelect }: CategoryChipProps
       aria-pressed={selected}
       onClick={() => onSelect(category.id)}
     >
-      <Icon className={styles.icon} />
+      <CategoryGlyph icon={category.icon} className={styles.icon} />
       <span>{category.label}</span>
     </button>
   );

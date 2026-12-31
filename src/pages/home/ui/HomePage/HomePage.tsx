@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { LeftOutlined, PlusOutlined, RightOutlined } from '@ant-design/icons';
+import { LeftOutlined, PlusOutlined, RightOutlined, SettingOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 
+import { CategoriesDrawer } from '@features/categories';
+import { loadCategories } from '@entities/category';
 import { AddTransactionDrawer } from '@features/add-transaction';
 import {
   loadTransactions,
@@ -20,10 +22,12 @@ import styles from './HomePage.module.css';
 export function HomePage() {
   const [month, setMonth] = useState<MonthKey>(currentMonthKey);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
   const { items, error } = useTransactions();
 
   useEffect(() => {
     void loadTransactions();
+    void loadCategories();
   }, []);
 
   const monthTransactions = items ? transactionsInMonth(items, month) : [];
@@ -38,9 +42,18 @@ export function HomePage() {
           <img className={styles.logo} src="icons/icon-192.png" alt="" width="36" height="36" />
           <span>MoneyTrack</span>
         </div>
-        <Button type="primary" icon={<PlusOutlined />} onClick={() => setDrawerOpen(true)}>
-          Добавить операцию
-        </Button>
+        <div className={styles.actions}>
+          <Button
+            icon={<SettingOutlined />}
+            onClick={() => setCategoriesOpen(true)}
+            aria-label="Категории"
+          >
+            <span className={styles.actionLabel}>Категории</span>
+          </Button>
+          <Button type="primary" icon={<PlusOutlined />} onClick={() => setDrawerOpen(true)}>
+            Добавить операцию
+          </Button>
+        </div>
       </header>
 
       <nav className={styles.period} aria-label="Выбор месяца">
@@ -84,6 +97,7 @@ export function HomePage() {
       </main>
 
       <AddTransactionDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <CategoriesDrawer open={categoriesOpen} onClose={() => setCategoriesOpen(false)} />
     </div>
   );
 }

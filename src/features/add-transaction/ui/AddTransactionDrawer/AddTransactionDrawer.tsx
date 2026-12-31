@@ -3,7 +3,7 @@ import type { ComponentRef, RefObject } from 'react';
 import dayjs from 'dayjs';
 
 import { addTransaction } from '@entities/transaction';
-import { categoriesFor } from '@entities/category';
+import { useCategoryList } from '@entities/category';
 import type { CategoryType } from '@entities/category';
 import { Alert, App, Button, DatePicker, Drawer, Input, InputNumber, Segmented } from 'antd';
 import { currentDate, formatAmount, formatRubles, toMinor } from '@shared/lib';
@@ -50,21 +50,24 @@ function AddTransactionForm({ onClose, amountRef }: AddTransactionFormProps) {
   const { message } = App.useApp();
   const [type, setType] = useState<CategoryType>('expense');
   const [amount, setAmount] = useState<number | null>(null);
-  const [categoryId, setCategoryId] = useState<string>(categoriesFor(type)[0].id);
+  const categoryList = useCategoryList(type);
+  const [chosenCategoryId, setChosenCategoryId] = useState<string | null>(null);
+  const categoryId =
+    categoryList.find((item) => item.id === chosenCategoryId)?.id ?? categoryList[0]?.id;
   const [date, setDate] = useState(currentDate());
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const canSubmit = amount !== null && amount > 0 && date !== '' && !submitting;
+  const canSubmit = amount !== null && amount > 0 && date !== '' && !!categoryId && !submitting;
 
   function selectType(next: CategoryType) {
     setType(next);
-    setCategoryId(categoriesFor(next)[0].id);
+    setChosenCategoryId(null);
   }
 
   async function submit() {
-    if (!canSubmit) return;
+    if (!canSubmit || !categoryId) return;
     setSubmitting(true);
     try {
       await addTransaction({
@@ -130,12 +133,12 @@ function AddTransactionForm({ onClose, amountRef }: AddTransactionFormProps) {
       <fieldset className={styles.categories}>
         <legend className={styles.labelText}>Категория</legend>
         <div className={styles.chipGrid}>
-          {categoriesFor(type).map((categoryItem) => (
+          {categoryList.map((categoryItem) => (
             <CategoryChip
               key={categoryItem.id}
               category={categoryItem}
               selected={categoryItem.id === categoryId}
-              onSelect={setCategoryId}
+              onSelect={setChosenCategoryId}
             />
           ))}
         </div>

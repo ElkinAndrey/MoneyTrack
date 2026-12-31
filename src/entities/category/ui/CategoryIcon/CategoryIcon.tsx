@@ -1,22 +1,22 @@
 import type { CSSProperties } from 'react';
 
-import type { Category } from '../../config/categories';
+import { CategoryGlyph } from '../CategoryGlyph';
+import type { Category } from '../../model/types';
 
 import styles from './CategoryIcon.module.css';
 
 interface CategoryIconProps {
-  category: Category;
+  category: Pick<Category, 'color' | 'icon'>;
   size?: 'small' | 'medium';
 }
 
 export function CategoryIcon({ category, size = 'medium' }: CategoryIconProps) {
-  const Icon = category.icon;
   return (
     <span
       className={`${styles.icon} ${styles[size]}`}
       style={{ '--category-color': category.color } as CSSProperties}
     >
-      <Icon />
+      <CategoryGlyph icon={category.icon} />
     </span>
   );
 }

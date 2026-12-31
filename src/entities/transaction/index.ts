@@ -1,6 +1,7 @@
 export {
   addTransaction,
   loadTransactions,
+  reassignCategory,
   removeTransaction,
   useTransactions,
 } from './model/store';

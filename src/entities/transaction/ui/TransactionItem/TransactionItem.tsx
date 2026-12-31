@@ -1,7 +1,7 @@
 import { DeleteOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Tooltip } from 'antd';
 
-import { CategoryIcon, getCategory } from '@entities/category';
+import { CategoryIcon, useCategoryMap } from '@entities/category';
 import { formatAmount } from '@shared/lib';
 
 import type { Transaction } from '../../model/types';
@@ -14,14 +14,15 @@ interface TransactionItemProps {
 }
 
 export function TransactionItem({ transaction, onRemove }: TransactionItemProps) {
-  const category = getCategory(transaction.categoryId);
+  const categories = useCategoryMap();
+  const category = categories.get(transaction.categoryId);
   const isIncome = transaction.type === 'income';
 
   return (
     <li className={styles.item}>
       {category && <CategoryIcon category={category} size="small" />}
       <div className={styles.text}>
-        <span className={styles.title}>{category?.label ?? 'Удалённая категория'}</span>
+        <span className={styles.title}>{category?.label}</span>
         {transaction.comment && <span className={styles.comment}>{transaction.comment}</span>}
       </div>
       <span className={isIncome ? styles.income : styles.amount}>
