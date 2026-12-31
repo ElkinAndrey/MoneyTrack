@@ -14,7 +14,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@fontsource-variable/golos-text": "^6.0.1",
     "antd": "^5.26.0",
+    "dayjs": "^1.11.23",
+    "idb": "^8.0.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

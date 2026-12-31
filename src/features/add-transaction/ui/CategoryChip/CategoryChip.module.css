@@ -1,0 +1,47 @@
+.chip {
+  display: flex;
+  min-height: 76px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border: 1px solid #e3e7ee;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--category-color);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.icon {
+  font-size: 20px;
+  color: var(--category-color);
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--category-color);
+  background: var(--category-color);
+  color: var(--category-on-color);
+}
+
+.selected .icon {
+  color: inherit;
+}
